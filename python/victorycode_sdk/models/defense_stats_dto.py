@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from victorycode_sdk.models.box_score_roster_player_dto import BoxScoreRosterPlayerDto
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,6 +31,7 @@ class DefenseStatsDto(BaseModel):
     player_name: StrictStr = Field(alias="playerName", json_schema_extra={"examples": ["Quay Walker"]})
     jersey_number: Union[StrictFloat, StrictInt] = Field(alias="jerseyNumber", json_schema_extra={"examples": [7]})
     player_id: StrictStr = Field(alias="playerId", json_schema_extra={"examples": ["lb7"]})
+    roster_player: Optional[BoxScoreRosterPlayerDto] = Field(default=None, description="The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes", alias="rosterPlayer")
     total_tackles: Union[StrictFloat, StrictInt] = Field(description="TOT — solo + assisted tackles combined", alias="totalTackles", json_schema_extra={"examples": [8]})
     solo_tackles: Union[StrictFloat, StrictInt] = Field(description="SOLO tackles", alias="soloTackles", json_schema_extra={"examples": [4]})
     sacks: Union[StrictFloat, StrictInt] = Field(description="SACKS — may be fractional (0.5 for shared sack)", json_schema_extra={"examples": [0.5]})
@@ -37,7 +39,7 @@ class DefenseStatsDto(BaseModel):
     passes_defended: Union[StrictFloat, StrictInt] = Field(description="PD — passes defended", alias="passesDefended", json_schema_extra={"examples": [0]})
     qb_hits: Union[StrictFloat, StrictInt] = Field(description="QB HTS — quarterback hits", alias="qbHits", json_schema_extra={"examples": [1]})
     defensive_touchdowns: Union[StrictFloat, StrictInt] = Field(description="TD — defensive touchdowns (pick-six, fumble return)", alias="defensiveTouchdowns", json_schema_extra={"examples": [0]})
-    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "totalTackles", "soloTackles", "sacks", "tacklesForLoss", "passesDefended", "qbHits", "defensiveTouchdowns"]
+    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "rosterPlayer", "totalTackles", "soloTackles", "sacks", "tacklesForLoss", "passesDefended", "qbHits", "defensiveTouchdowns"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,14 @@ class DefenseStatsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of roster_player
+        if self.roster_player:
+            _dict['rosterPlayer'] = self.roster_player.to_dict()
+        # set to None if roster_player (nullable) is None
+        # and model_fields_set contains the field
+        if self.roster_player is None and "roster_player" in self.model_fields_set:
+            _dict['rosterPlayer'] = None
+
         return _dict
 
     @classmethod
@@ -93,6 +103,7 @@ class DefenseStatsDto(BaseModel):
             "playerName": obj.get("playerName"),
             "jerseyNumber": obj.get("jerseyNumber"),
             "playerId": obj.get("playerId"),
+            "rosterPlayer": BoxScoreRosterPlayerDto.from_dict(obj["rosterPlayer"]) if obj.get("rosterPlayer") is not None else None,
             "totalTackles": obj.get("totalTackles"),
             "soloTackles": obj.get("soloTackles"),
             "sacks": obj.get("sacks"),

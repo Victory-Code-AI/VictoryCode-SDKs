@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **player_name** | **str** |  | 
 **jersey_number** | **float** |  | 
 **player_id** | **str** |  | 
+**roster_player** | [**BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes | [optional] 
 **interceptions** | **float** | INT — number of interceptions | 
 **yards** | **float** | YDS — return yards after interception | 
 **touchdowns** | **float** | TD — pick-six touchdowns | 

@@ -20,6 +20,7 @@ from victorycode_sdk.models.address import Address
 from victorycode_sdk.models.address_dto import AddressDto
 from victorycode_sdk.models.analysis_status import AnalysisStatus
 from victorycode_sdk.models.bad_request_error_response_dto import BadRequestErrorResponseDto
+from victorycode_sdk.models.box_score_roster_player_dto import BoxScoreRosterPlayerDto
 from victorycode_sdk.models.classification import Classification
 from victorycode_sdk.models.client_create_game_with_video_url_dto import ClientCreateGameWithVideoUrlDto
 from victorycode_sdk.models.complete_multipart_upload_dto import CompleteMultipartUploadDto

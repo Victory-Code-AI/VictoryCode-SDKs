@@ -2715,6 +2715,51 @@
           "message"
         ]
       },
+      "BoxScoreRosterPlayerDto": {
+        "type": "object",
+        "properties": {
+          "libraryPlayerId": {
+            "type": "string",
+            "example": "69c2b97794074e4cb18028a5"
+          },
+          "fullName": {
+            "type": "string",
+            "nullable": true,
+            "example": "John Smith"
+          },
+          "profilePic": {
+            "type": "string",
+            "nullable": true,
+            "example": "https://cdn.example.com/tenant/USERS/1700000000000-photo.png"
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "QB",
+              "RB",
+              "TE",
+              "WR",
+              "OL",
+              "DL",
+              "LB",
+              "DB",
+              "PK",
+              "P",
+              "H",
+              "LS",
+              "KR",
+              "PR"
+            ],
+            "example": "QB"
+          }
+        },
+        "required": [
+          "libraryPlayerId",
+          "fullName",
+          "profilePic",
+          "position"
+        ]
+      },
       "Classification": {
         "type": "object",
         "properties": {
@@ -3179,6 +3224,15 @@
             "type": "string",
             "example": "lb7"
           },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
+          },
           "totalTackles": {
             "type": "number",
             "example": 8,
@@ -3413,6 +3467,15 @@
           "playerId": {
             "type": "string",
             "example": "rb26"
+          },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
           },
           "fumbles": {
             "type": "number",
@@ -3871,6 +3934,15 @@
             "type": "string",
             "example": "db2"
           },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
+          },
           "interceptions": {
             "type": "number",
             "example": 1,
@@ -3953,6 +4025,15 @@
           "playerId": {
             "type": "string",
             "example": "k2"
+          },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
           },
           "fieldGoalsAttempted": {
             "type": "number",
@@ -4480,6 +4561,15 @@
             "type": "string",
             "example": "qb15"
           },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
+          },
           "completions": {
             "type": "number",
             "example": 13
@@ -4903,6 +4993,15 @@
             "type": "string",
             "example": "wr6"
           },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
+          },
           "receptions": {
             "type": "number",
             "example": 4
@@ -5045,6 +5144,15 @@
           "playerId": {
             "type": "string",
             "example": "rb26"
+          },
+          "rosterPlayer": {
+            "nullable": true,
+            "description": "The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BoxScoreRosterPlayerDto"
+              }
+            ]
           },
           "carries": {
             "type": "number",

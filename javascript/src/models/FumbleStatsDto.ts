@@ -12,6 +12,12 @@
  * Do not edit the class manually.
  */
 
+import type { BoxScoreRosterPlayerDto } from './BoxScoreRosterPlayerDto';
+import {
+    BoxScoreRosterPlayerDtoFromJSON,
+    BoxScoreRosterPlayerDtoToJSON,
+} from './BoxScoreRosterPlayerDto';
+
 /**
  * 
  * @export
@@ -30,6 +36,10 @@ export interface FumbleStatsDto {
      * 
      */
     playerId: string;
+    /**
+     * The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+     */
+    rosterPlayer?: BoxScoreRosterPlayerDto | null;
     /**
      * 
      */
@@ -70,6 +80,7 @@ export function FumbleStatsDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'playerName': json['playerName'],
         'jerseyNumber': json['jerseyNumber'],
         'playerId': json['playerId'],
+        'rosterPlayer': json['rosterPlayer'] === undefined ? undefined : json['rosterPlayer'] === null ? null : BoxScoreRosterPlayerDtoFromJSON(json['rosterPlayer']),
         'fumbles': json['fumbles'],
         'lost': json['lost'],
         'recovered': json['recovered'],
@@ -90,6 +101,7 @@ export function FumbleStatsDtoToJSONTyped(value?: FumbleStatsDto | null, ignoreD
         'playerName': value['playerName'],
         'jerseyNumber': value['jerseyNumber'],
         'playerId': value['playerId'],
+        'rosterPlayer': BoxScoreRosterPlayerDtoToJSON(value['rosterPlayer']),
         'fumbles': value['fumbles'],
         'lost': value['lost'],
         'recovered': value['recovered'],

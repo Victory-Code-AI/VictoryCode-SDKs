@@ -107,6 +107,15 @@ class FumbleStatsDtoTest extends TestCase
     }
 
     /**
+     * Test attribute "roster_player"
+     */
+    public function testPropertyRosterPlayer()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "fumbles"
      */
     public function testPropertyFumbles()

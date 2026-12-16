@@ -12,6 +12,12 @@
  * Do not edit the class manually.
  */
 
+import type { BoxScoreRosterPlayerDto } from './BoxScoreRosterPlayerDto';
+import {
+    BoxScoreRosterPlayerDtoFromJSON,
+    BoxScoreRosterPlayerDtoToJSON,
+} from './BoxScoreRosterPlayerDto';
+
 /**
  * 
  * @export
@@ -30,6 +36,10 @@ export interface DefenseStatsDto {
      * 
      */
     playerId: string;
+    /**
+     * The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+     */
+    rosterPlayer?: BoxScoreRosterPlayerDto | null;
     /**
      * TOT — solo + assisted tackles combined
      */
@@ -90,6 +100,7 @@ export function DefenseStatsDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'playerName': json['playerName'],
         'jerseyNumber': json['jerseyNumber'],
         'playerId': json['playerId'],
+        'rosterPlayer': json['rosterPlayer'] === undefined ? undefined : json['rosterPlayer'] === null ? null : BoxScoreRosterPlayerDtoFromJSON(json['rosterPlayer']),
         'totalTackles': json['totalTackles'],
         'soloTackles': json['soloTackles'],
         'sacks': json['sacks'],
@@ -114,6 +125,7 @@ export function DefenseStatsDtoToJSONTyped(value?: DefenseStatsDto | null, ignor
         'playerName': value['playerName'],
         'jerseyNumber': value['jerseyNumber'],
         'playerId': value['playerId'],
+        'rosterPlayer': BoxScoreRosterPlayerDtoToJSON(value['rosterPlayer']),
         'totalTackles': value['totalTackles'],
         'soloTackles': value['soloTackles'],
         'sacks': value['sacks'],

@@ -12,6 +12,8 @@ public struct InterceptionStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     /** INT — number of interceptions */
     public var interceptions: Double
     /** YDS — return yards after interception */
@@ -19,10 +21,11 @@ public struct InterceptionStatsDto: Sendable, Codable, Hashable {
     /** TD — pick-six touchdowns */
     public var touchdowns: Double
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, interceptions: Double, yards: Double, touchdowns: Double) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, interceptions: Double, yards: Double, touchdowns: Double) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.interceptions = interceptions
         self.yards = yards
         self.touchdowns = touchdowns
@@ -32,6 +35,7 @@ public struct InterceptionStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case interceptions
         case yards
         case touchdowns
@@ -44,6 +48,7 @@ public struct InterceptionStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(interceptions, forKey: .interceptions)
         try container.encode(yards, forKey: .yards)
         try container.encode(touchdowns, forKey: .touchdowns)

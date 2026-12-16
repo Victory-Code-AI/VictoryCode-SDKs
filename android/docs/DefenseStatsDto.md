@@ -14,6 +14,7 @@
 | **passesDefended** | [**java.math.BigDecimal**](java.math.BigDecimal.md) | PD — passes defended |  |
 | **qbHits** | [**java.math.BigDecimal**](java.math.BigDecimal.md) | QB HTS — quarterback hits |  |
 | **defensiveTouchdowns** | [**java.math.BigDecimal**](java.math.BigDecimal.md) | TD — defensive touchdowns (pick-six, fumble return) |  |
+| **rosterPlayer** | [**BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes |  [optional] |
 
 
 

@@ -20,6 +20,7 @@ docs/Model/Address.md
 docs/Model/AddressDto.md
 docs/Model/AnalysisStatus.md
 docs/Model/BadRequestErrorResponseDto.md
+docs/Model/BoxScoreRosterPlayerDto.md
 docs/Model/Classification.md
 docs/Model/ClientCreateGameWithVideoUrlDto.md
 docs/Model/CompleteMultipartUploadDto.md
@@ -135,6 +136,7 @@ lib/Model/Address.php
 lib/Model/AddressDto.php
 lib/Model/AnalysisStatus.php
 lib/Model/BadRequestErrorResponseDto.php
+lib/Model/BoxScoreRosterPlayerDto.php
 lib/Model/Classification.php
 lib/Model/ClientCreateGameWithVideoUrlDto.php
 lib/Model/CompleteMultipartUploadDto.php
@@ -248,6 +250,7 @@ test/Model/AddressDtoTest.php
 test/Model/AddressTest.php
 test/Model/AnalysisStatusTest.php
 test/Model/BadRequestErrorResponseDtoTest.php
+test/Model/BoxScoreRosterPlayerDtoTest.php
 test/Model/ClassificationTest.php
 test/Model/ClientCreateGameWithVideoUrlDtoTest.php
 test/Model/CompleteMultipartUploadDtoTest.php

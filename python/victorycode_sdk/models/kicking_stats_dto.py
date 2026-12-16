@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from victorycode_sdk.models.box_score_roster_player_dto import BoxScoreRosterPlayerDto
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,6 +31,7 @@ class KickingStatsDto(BaseModel):
     player_name: StrictStr = Field(alias="playerName", json_schema_extra={"examples": ["Evan McPherson"]})
     jersey_number: Union[StrictFloat, StrictInt] = Field(alias="jerseyNumber", json_schema_extra={"examples": [2]})
     player_id: StrictStr = Field(alias="playerId", json_schema_extra={"examples": ["k2"]})
+    roster_player: Optional[BoxScoreRosterPlayerDto] = Field(default=None, description="The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes", alias="rosterPlayer")
     field_goals_attempted: Union[StrictFloat, StrictInt] = Field(description="FG attempts", alias="fieldGoalsAttempted", json_schema_extra={"examples": [1]})
     field_goals_made: Union[StrictFloat, StrictInt] = Field(description="FG made", alias="fieldGoalsMade", json_schema_extra={"examples": [1]})
     field_goal_pct: Union[StrictFloat, StrictInt] = Field(description="PCT — (made / attempted) × 100", alias="fieldGoalPct", json_schema_extra={"examples": [100]})
@@ -37,7 +39,7 @@ class KickingStatsDto(BaseModel):
     extra_points_attempted: Union[StrictFloat, StrictInt] = Field(description="XP attempts", alias="extraPointsAttempted", json_schema_extra={"examples": [1]})
     extra_points_made: Union[StrictFloat, StrictInt] = Field(description="XP made", alias="extraPointsMade", json_schema_extra={"examples": [1]})
     total_points: Union[StrictFloat, StrictInt] = Field(description="PTS — (FGM×3) + (XPM×1) + (2PC×2)", alias="totalPoints", json_schema_extra={"examples": [4]})
-    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "fieldGoalsAttempted", "fieldGoalsMade", "fieldGoalPct", "longFieldGoal", "extraPointsAttempted", "extraPointsMade", "totalPoints"]
+    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "rosterPlayer", "fieldGoalsAttempted", "fieldGoalsMade", "fieldGoalPct", "longFieldGoal", "extraPointsAttempted", "extraPointsMade", "totalPoints"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +80,14 @@ class KickingStatsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of roster_player
+        if self.roster_player:
+            _dict['rosterPlayer'] = self.roster_player.to_dict()
+        # set to None if roster_player (nullable) is None
+        # and model_fields_set contains the field
+        if self.roster_player is None and "roster_player" in self.model_fields_set:
+            _dict['rosterPlayer'] = None
+
         return _dict
 
     @classmethod
@@ -93,6 +103,7 @@ class KickingStatsDto(BaseModel):
             "playerName": obj.get("playerName"),
             "jerseyNumber": obj.get("jerseyNumber"),
             "playerId": obj.get("playerId"),
+            "rosterPlayer": BoxScoreRosterPlayerDto.from_dict(obj["rosterPlayer"]) if obj.get("rosterPlayer") is not None else None,
             "fieldGoalsAttempted": obj.get("fieldGoalsAttempted"),
             "fieldGoalsMade": obj.get("fieldGoalsMade"),
             "fieldGoalPct": obj.get("fieldGoalPct"),

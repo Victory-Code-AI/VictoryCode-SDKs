@@ -33,6 +33,7 @@ Sources/VictoryCodeSDK/Models/Address.swift
 Sources/VictoryCodeSDK/Models/AddressDto.swift
 Sources/VictoryCodeSDK/Models/AnalysisStatus.swift
 Sources/VictoryCodeSDK/Models/BadRequestErrorResponseDto.swift
+Sources/VictoryCodeSDK/Models/BoxScoreRosterPlayerDto.swift
 Sources/VictoryCodeSDK/Models/Classification.swift
 Sources/VictoryCodeSDK/Models/ClientCreateGameWithVideoUrlDto.swift
 Sources/VictoryCodeSDK/Models/CompleteMultipartUploadDto.swift
@@ -136,6 +137,7 @@ docs/AddressDto.md
 docs/AnalysisStatus.md
 docs/AuthenticationAPI.md
 docs/BadRequestErrorResponseDto.md
+docs/BoxScoreRosterPlayerDto.md
 docs/Classification.md
 docs/ClassificationAPI.md
 docs/ClientCreateGameWithVideoUrlDto.md

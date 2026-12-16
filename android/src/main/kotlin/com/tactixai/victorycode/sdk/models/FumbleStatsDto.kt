@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param fumbles 
  * @param lost 
  * @param recovered 
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  */
 
 
@@ -57,7 +59,11 @@ data class FumbleStatsDto (
     val lost: java.math.BigDecimal,
 
     @Json(name = "recovered")
-    val recovered: java.math.BigDecimal
+    val recovered: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null
 
 ) {
 

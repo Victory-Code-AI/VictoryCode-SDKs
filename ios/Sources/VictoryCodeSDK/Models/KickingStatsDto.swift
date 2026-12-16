@@ -12,6 +12,8 @@ public struct KickingStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     /** FG attempts */
     public var fieldGoalsAttempted: Double
     /** FG made */
@@ -27,10 +29,11 @@ public struct KickingStatsDto: Sendable, Codable, Hashable {
     /** PTS — (FGM×3) + (XPM×1) + (2PC×2) */
     public var totalPoints: Double
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, fieldGoalsAttempted: Double, fieldGoalsMade: Double, fieldGoalPct: Double, longFieldGoal: Double, extraPointsAttempted: Double, extraPointsMade: Double, totalPoints: Double) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, fieldGoalsAttempted: Double, fieldGoalsMade: Double, fieldGoalPct: Double, longFieldGoal: Double, extraPointsAttempted: Double, extraPointsMade: Double, totalPoints: Double) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.fieldGoalsAttempted = fieldGoalsAttempted
         self.fieldGoalsMade = fieldGoalsMade
         self.fieldGoalPct = fieldGoalPct
@@ -44,6 +47,7 @@ public struct KickingStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case fieldGoalsAttempted
         case fieldGoalsMade
         case fieldGoalPct
@@ -60,6 +64,7 @@ public struct KickingStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(fieldGoalsAttempted, forKey: .fieldGoalsAttempted)
         try container.encode(fieldGoalsMade, forKey: .fieldGoalsMade)
         try container.encode(fieldGoalPct, forKey: .fieldGoalPct)

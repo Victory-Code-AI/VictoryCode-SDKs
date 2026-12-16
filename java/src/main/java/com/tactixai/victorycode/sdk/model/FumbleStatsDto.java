@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.tactixai.victorycode.sdk.model.BoxScoreRosterPlayerDto;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -66,6 +67,11 @@ public class FumbleStatsDto {
   @SerializedName(SERIALIZED_NAME_PLAYER_ID)
   @javax.annotation.Nonnull
   private String playerId;
+
+  public static final String SERIALIZED_NAME_ROSTER_PLAYER = "rosterPlayer";
+  @SerializedName(SERIALIZED_NAME_ROSTER_PLAYER)
+  @javax.annotation.Nullable
+  private BoxScoreRosterPlayerDto rosterPlayer;
 
   public static final String SERIALIZED_NAME_FUMBLES = "fumbles";
   @SerializedName(SERIALIZED_NAME_FUMBLES)
@@ -142,6 +148,25 @@ public class FumbleStatsDto {
   }
 
 
+  public FumbleStatsDto rosterPlayer(@javax.annotation.Nullable BoxScoreRosterPlayerDto rosterPlayer) {
+    this.rosterPlayer = rosterPlayer;
+    return this;
+  }
+
+  /**
+   * The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+   * @return rosterPlayer
+   */
+  @javax.annotation.Nullable
+  public BoxScoreRosterPlayerDto getRosterPlayer() {
+    return rosterPlayer;
+  }
+
+  public void setRosterPlayer(@javax.annotation.Nullable BoxScoreRosterPlayerDto rosterPlayer) {
+    this.rosterPlayer = rosterPlayer;
+  }
+
+
   public FumbleStatsDto fumbles(@javax.annotation.Nonnull BigDecimal fumbles) {
     this.fumbles = fumbles;
     return this;
@@ -212,6 +237,7 @@ public class FumbleStatsDto {
     return Objects.equals(this.playerName, fumbleStatsDto.playerName) &&
         Objects.equals(this.jerseyNumber, fumbleStatsDto.jerseyNumber) &&
         Objects.equals(this.playerId, fumbleStatsDto.playerId) &&
+        Objects.equals(this.rosterPlayer, fumbleStatsDto.rosterPlayer) &&
         Objects.equals(this.fumbles, fumbleStatsDto.fumbles) &&
         Objects.equals(this.lost, fumbleStatsDto.lost) &&
         Objects.equals(this.recovered, fumbleStatsDto.recovered);
@@ -219,7 +245,7 @@ public class FumbleStatsDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(playerName, jerseyNumber, playerId, fumbles, lost, recovered);
+    return Objects.hash(playerName, jerseyNumber, playerId, rosterPlayer, fumbles, lost, recovered);
   }
 
   @Override
@@ -229,6 +255,7 @@ public class FumbleStatsDto {
     sb.append("    playerName: ").append(toIndentedString(playerName)).append("\n");
     sb.append("    jerseyNumber: ").append(toIndentedString(jerseyNumber)).append("\n");
     sb.append("    playerId: ").append(toIndentedString(playerId)).append("\n");
+    sb.append("    rosterPlayer: ").append(toIndentedString(rosterPlayer)).append("\n");
     sb.append("    fumbles: ").append(toIndentedString(fumbles)).append("\n");
     sb.append("    lost: ").append(toIndentedString(lost)).append("\n");
     sb.append("    recovered: ").append(toIndentedString(recovered)).append("\n");
@@ -250,7 +277,7 @@ public class FumbleStatsDto {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "fumbles", "lost", "recovered"));
+    openapiFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "rosterPlayer", "fumbles", "lost", "recovered"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "fumbles", "lost", "recovered"));
@@ -289,6 +316,10 @@ public class FumbleStatsDto {
       }
       if (!jsonObj.get("playerId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `playerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("playerId").toString()));
+      }
+      // validate the optional field `rosterPlayer`
+      if (jsonObj.get("rosterPlayer") != null && !jsonObj.get("rosterPlayer").isJsonNull()) {
+        BoxScoreRosterPlayerDto.validateJsonElement(jsonObj.get("rosterPlayer"));
       }
   }
 

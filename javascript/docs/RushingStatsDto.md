@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `carries` | number
 `yards` | number
 `avg` | number
@@ -25,6 +26,7 @@ const example = {
   "playerName": Saquon Barkley,
   "jerseyNumber": 26,
   "playerId": rb26,
+  "rosterPlayer": null,
   "carries": 25,
   "yards": 119,
   "avg": 4.8,

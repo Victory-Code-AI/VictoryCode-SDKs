@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `fieldGoalsAttempted` | number
 `fieldGoalsMade` | number
 `fieldGoalPct` | number
@@ -27,6 +28,7 @@ const example = {
   "playerName": Evan McPherson,
   "jerseyNumber": 2,
   "playerId": k2,
+  "rosterPlayer": null,
   "fieldGoalsAttempted": 1,
   "fieldGoalsMade": 1,
   "fieldGoalPct": 100,

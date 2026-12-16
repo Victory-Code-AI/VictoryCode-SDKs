@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -40,6 +41,7 @@ import com.squareup.moshi.JsonClass
  * @param extraPointsAttempted XP attempts
  * @param extraPointsMade XP made
  * @param totalPoints PTS — (FGM×3) + (XPM×1) + (2PC×2)
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  */
 
 
@@ -80,7 +82,11 @@ data class KickingStatsDto (
 
     /* PTS — (FGM×3) + (XPM×1) + (2PC×2) */
     @Json(name = "totalPoints")
-    val totalPoints: java.math.BigDecimal
+    val totalPoints: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null
 
 ) {
 

@@ -7,6 +7,7 @@ export * from './Address';
 export * from './AddressDto';
 export * from './AnalysisStatus';
 export * from './BadRequestErrorResponseDto';
+export * from './BoxScoreRosterPlayerDto';
 export * from './Classification';
 export * from './ClientCreateGameWithVideoUrlDto';
 export * from './CompleteMultipartUploadDto';

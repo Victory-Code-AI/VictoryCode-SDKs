@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -38,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param avg 
  * @param touchdowns 
  * @param long Longest rush in yards
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  */
 
 
@@ -66,7 +68,11 @@ data class RushingStatsDto (
 
     /* Longest rush in yards */
     @Json(name = "long")
-    val long: java.math.BigDecimal
+    val long: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null
 
 ) {
 

@@ -40,6 +40,7 @@ class TestInterceptionSectionDto(unittest.TestCase):
                         player_name = 'Darius Slay', 
                         jersey_number = 2, 
                         player_id = 'db2', 
+                        roster_player = null, 
                         interceptions = 1, 
                         yards = 16, 
                         touchdowns = 0, )
@@ -56,6 +57,7 @@ class TestInterceptionSectionDto(unittest.TestCase):
                         player_name = 'Darius Slay', 
                         jersey_number = 2, 
                         player_id = 'db2', 
+                        roster_player = null, 
                         interceptions = 1, 
                         yards = 16, 
                         touchdowns = 0, )

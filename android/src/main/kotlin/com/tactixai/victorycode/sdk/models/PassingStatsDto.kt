@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -41,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param interceptions 
  * @param sacks 
  * @param sackYardsLost 
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  * @param qbr ESPN QBR — null when not supplied
  * @param passerRating NFL passer rating
  */
@@ -80,6 +82,10 @@ data class PassingStatsDto (
 
     @Json(name = "sackYardsLost")
     val sackYardsLost: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null,
 
     /* ESPN QBR — null when not supplied */
     @Json(name = "qbr")

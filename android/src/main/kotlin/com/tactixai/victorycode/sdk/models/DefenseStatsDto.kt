@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -40,6 +41,7 @@ import com.squareup.moshi.JsonClass
  * @param passesDefended PD — passes defended
  * @param qbHits QB HTS — quarterback hits
  * @param defensiveTouchdowns TD — defensive touchdowns (pick-six, fumble return)
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  */
 
 
@@ -80,7 +82,11 @@ data class DefenseStatsDto (
 
     /* TD — defensive touchdowns (pick-six, fumble return) */
     @Json(name = "defensiveTouchdowns")
-    val defensiveTouchdowns: java.math.BigDecimal
+    val defensiveTouchdowns: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null
 
 ) {
 

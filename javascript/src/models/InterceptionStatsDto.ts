@@ -12,6 +12,12 @@
  * Do not edit the class manually.
  */
 
+import type { BoxScoreRosterPlayerDto } from './BoxScoreRosterPlayerDto';
+import {
+    BoxScoreRosterPlayerDtoFromJSON,
+    BoxScoreRosterPlayerDtoToJSON,
+} from './BoxScoreRosterPlayerDto';
+
 /**
  * 
  * @export
@@ -30,6 +36,10 @@ export interface InterceptionStatsDto {
      * 
      */
     playerId: string;
+    /**
+     * The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+     */
+    rosterPlayer?: BoxScoreRosterPlayerDto | null;
     /**
      * INT — number of interceptions
      */
@@ -70,6 +80,7 @@ export function InterceptionStatsDtoFromJSONTyped(json: any, ignoreDiscriminator
         'playerName': json['playerName'],
         'jerseyNumber': json['jerseyNumber'],
         'playerId': json['playerId'],
+        'rosterPlayer': json['rosterPlayer'] === undefined ? undefined : json['rosterPlayer'] === null ? null : BoxScoreRosterPlayerDtoFromJSON(json['rosterPlayer']),
         'interceptions': json['interceptions'],
         'yards': json['yards'],
         'touchdowns': json['touchdowns'],
@@ -90,6 +101,7 @@ export function InterceptionStatsDtoToJSONTyped(value?: InterceptionStatsDto | n
         'playerName': value['playerName'],
         'jerseyNumber': value['jerseyNumber'],
         'playerId': value['playerId'],
+        'rosterPlayer': BoxScoreRosterPlayerDtoToJSON(value['rosterPlayer']),
         'interceptions': value['interceptions'],
         'yards': value['yards'],
         'touchdowns': value['touchdowns'],

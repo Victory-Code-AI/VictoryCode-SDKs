@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `receptions` | number
 `yards` | number
 `avg` | number
@@ -26,6 +27,7 @@ const example = {
   "playerName": DeVonta Smith,
   "jerseyNumber": 6,
   "playerId": wr6,
+  "rosterPlayer": null,
   "receptions": 4,
   "yards": 55,
   "avg": 13.8,

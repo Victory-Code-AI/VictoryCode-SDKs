@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **player_name** | **string** |  |
 **jersey_number** | **float** |  |
 **player_id** | **string** |  |
+**roster_player** | [**\VictoryCode\SDK\Model\BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes | [optional]
 **field_goals_attempted** | **float** | FG attempts |
 **field_goals_made** | **float** | FG made |
 **field_goal_pct** | **float** | PCT — (made / attempted) × 100 |

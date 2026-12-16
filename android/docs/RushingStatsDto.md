@@ -12,6 +12,7 @@
 | **avg** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
 | **touchdowns** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  |
 | **long** | [**java.math.BigDecimal**](java.math.BigDecimal.md) | Longest rush in yards |  |
+| **rosterPlayer** | [**BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes |  [optional] |
 
 
 

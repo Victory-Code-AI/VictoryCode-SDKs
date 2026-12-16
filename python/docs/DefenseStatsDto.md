@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **player_name** | **str** |  | 
 **jersey_number** | **float** |  | 
 **player_id** | **str** |  | 
+**roster_player** | [**BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes | [optional] 
 **total_tackles** | **float** | TOT — solo + assisted tackles combined | 
 **solo_tackles** | **float** | SOLO tackles | 
 **sacks** | **float** | SACKS — may be fractional (0.5 for shared sack) | 

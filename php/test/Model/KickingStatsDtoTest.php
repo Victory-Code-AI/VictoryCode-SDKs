@@ -107,6 +107,15 @@ class KickingStatsDtoTest extends TestCase
     }
 
     /**
+     * Test attribute "roster_player"
+     */
+    public function testPropertyRosterPlayer()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "field_goals_attempted"
      */
     public function testPropertyFieldGoalsAttempted()

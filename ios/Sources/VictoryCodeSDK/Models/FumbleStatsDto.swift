@@ -12,14 +12,17 @@ public struct FumbleStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     public var fumbles: Double
     public var lost: Double
     public var recovered: Double
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, fumbles: Double, lost: Double, recovered: Double) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, fumbles: Double, lost: Double, recovered: Double) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.fumbles = fumbles
         self.lost = lost
         self.recovered = recovered
@@ -29,6 +32,7 @@ public struct FumbleStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case fumbles
         case lost
         case recovered
@@ -41,6 +45,7 @@ public struct FumbleStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(fumbles, forKey: .fumbles)
         try container.encode(lost, forKey: .lost)
         try container.encode(recovered, forKey: .recovered)

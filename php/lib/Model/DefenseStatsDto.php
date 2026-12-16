@@ -60,6 +60,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => 'string',
         'jersey_number' => 'float',
         'player_id' => 'string',
+        'roster_player' => '\VictoryCode\SDK\Model\BoxScoreRosterPlayerDto',
         'total_tackles' => 'float',
         'solo_tackles' => 'float',
         'sacks' => 'float',
@@ -80,6 +81,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => null,
         'jersey_number' => null,
         'player_id' => null,
+        'roster_player' => null,
         'total_tackles' => null,
         'solo_tackles' => null,
         'sacks' => null,
@@ -98,6 +100,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => false,
         'jersey_number' => false,
         'player_id' => false,
+        'roster_player' => true,
         'total_tackles' => false,
         'solo_tackles' => false,
         'sacks' => false,
@@ -196,6 +199,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => 'playerName',
         'jersey_number' => 'jerseyNumber',
         'player_id' => 'playerId',
+        'roster_player' => 'rosterPlayer',
         'total_tackles' => 'totalTackles',
         'solo_tackles' => 'soloTackles',
         'sacks' => 'sacks',
@@ -214,6 +218,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => 'setPlayerName',
         'jersey_number' => 'setJerseyNumber',
         'player_id' => 'setPlayerId',
+        'roster_player' => 'setRosterPlayer',
         'total_tackles' => 'setTotalTackles',
         'solo_tackles' => 'setSoloTackles',
         'sacks' => 'setSacks',
@@ -232,6 +237,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         'player_name' => 'getPlayerName',
         'jersey_number' => 'getJerseyNumber',
         'player_id' => 'getPlayerId',
+        'roster_player' => 'getRosterPlayer',
         'total_tackles' => 'getTotalTackles',
         'solo_tackles' => 'getSoloTackles',
         'sacks' => 'getSacks',
@@ -301,6 +307,7 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('player_name', $data ?? [], null);
         $this->setIfExists('jersey_number', $data ?? [], null);
         $this->setIfExists('player_id', $data ?? [], null);
+        $this->setIfExists('roster_player', $data ?? [], null);
         $this->setIfExists('total_tackles', $data ?? [], null);
         $this->setIfExists('solo_tackles', $data ?? [], null);
         $this->setIfExists('sacks', $data ?? [], null);
@@ -459,6 +466,40 @@ class DefenseStatsDto implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable player_id cannot be null');
         }
         $this->container['player_id'] = $player_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets roster_player
+     *
+     * @return \VictoryCode\SDK\Model\BoxScoreRosterPlayerDto|null
+     */
+    public function getRosterPlayer()
+    {
+        return $this->container['roster_player'];
+    }
+
+    /**
+     * Sets roster_player
+     *
+     * @param \VictoryCode\SDK\Model\BoxScoreRosterPlayerDto|null $roster_player The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+     *
+     * @return self
+     */
+    public function setRosterPlayer($roster_player)
+    {
+        if (is_null($roster_player)) {
+            array_push($this->openAPINullablesSetToNull, 'roster_player');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('roster_player', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['roster_player'] = $roster_player;
 
         return $this;
     }

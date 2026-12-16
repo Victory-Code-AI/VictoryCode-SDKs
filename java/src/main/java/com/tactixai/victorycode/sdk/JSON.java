@@ -106,6 +106,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.Address.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.AddressDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.BadRequestErrorResponseDto.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.BoxScoreRosterPlayerDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.Classification.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.ClientCreateGameWithVideoUrlDto.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.tactixai.victorycode.sdk.model.CompleteMultipartUploadDto.CustomTypeAdapterFactory());

@@ -12,6 +12,8 @@ public struct RushingStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     public var carries: Double
     public var yards: Double
     public var avg: Double
@@ -19,10 +21,11 @@ public struct RushingStatsDto: Sendable, Codable, Hashable {
     /** Longest rush in yards */
     public var long: Double
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, carries: Double, yards: Double, avg: Double, touchdowns: Double, long: Double) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, carries: Double, yards: Double, avg: Double, touchdowns: Double, long: Double) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.carries = carries
         self.yards = yards
         self.avg = avg
@@ -34,6 +37,7 @@ public struct RushingStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case carries
         case yards
         case avg
@@ -48,6 +52,7 @@ public struct RushingStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(carries, forKey: .carries)
         try container.encode(yards, forKey: .yards)
         try container.encode(avg, forKey: .avg)

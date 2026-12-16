@@ -18,7 +18,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from victorycode_sdk.models.box_score_roster_player_dto import BoxScoreRosterPlayerDto
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,10 +31,11 @@ class FumbleStatsDto(BaseModel):
     player_name: StrictStr = Field(alias="playerName", json_schema_extra={"examples": ["Josh Jacobs"]})
     jersey_number: Union[StrictFloat, StrictInt] = Field(alias="jerseyNumber", json_schema_extra={"examples": [8]})
     player_id: StrictStr = Field(alias="playerId", json_schema_extra={"examples": ["rb26"]})
+    roster_player: Optional[BoxScoreRosterPlayerDto] = Field(default=None, description="The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes", alias="rosterPlayer")
     fumbles: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [1]})
     lost: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [0]})
     recovered: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [0]})
-    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "fumbles", "lost", "recovered"]
+    __properties: ClassVar[List[str]] = ["playerName", "jerseyNumber", "playerId", "rosterPlayer", "fumbles", "lost", "recovered"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +76,14 @@ class FumbleStatsDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of roster_player
+        if self.roster_player:
+            _dict['rosterPlayer'] = self.roster_player.to_dict()
+        # set to None if roster_player (nullable) is None
+        # and model_fields_set contains the field
+        if self.roster_player is None and "roster_player" in self.model_fields_set:
+            _dict['rosterPlayer'] = None
+
         return _dict
 
     @classmethod
@@ -89,6 +99,7 @@ class FumbleStatsDto(BaseModel):
             "playerName": obj.get("playerName"),
             "jerseyNumber": obj.get("jerseyNumber"),
             "playerId": obj.get("playerId"),
+            "rosterPlayer": BoxScoreRosterPlayerDto.from_dict(obj["rosterPlayer"]) if obj.get("rosterPlayer") is not None else None,
             "fumbles": obj.get("fumbles"),
             "lost": obj.get("lost"),
             "recovered": obj.get("recovered")

@@ -10,6 +10,7 @@ docs/AddressDto.md
 docs/AnalysisStatus.md
 docs/AuthenticationApi.md
 docs/BadRequestErrorResponseDto.md
+docs/BoxScoreRosterPlayerDto.md
 docs/Classification.md
 docs/ClassificationApi.md
 docs/ClientCreateGameWithVideoUrlDto.md
@@ -131,6 +132,7 @@ src/models/Address.ts
 src/models/AddressDto.ts
 src/models/AnalysisStatus.ts
 src/models/BadRequestErrorResponseDto.ts
+src/models/BoxScoreRosterPlayerDto.ts
 src/models/Classification.ts
 src/models/ClientCreateGameWithVideoUrlDto.ts
 src/models/CompleteMultipartUploadDto.ts

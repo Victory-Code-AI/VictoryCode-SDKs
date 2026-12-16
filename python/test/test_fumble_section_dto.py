@@ -40,6 +40,7 @@ class TestFumbleSectionDto(unittest.TestCase):
                         player_name = 'Josh Jacobs', 
                         jersey_number = 8, 
                         player_id = 'rb26', 
+                        roster_player = null, 
                         fumbles = 1, 
                         lost = 0, 
                         recovered = 0, )
@@ -56,6 +57,7 @@ class TestFumbleSectionDto(unittest.TestCase):
                         player_name = 'Josh Jacobs', 
                         jersey_number = 8, 
                         player_id = 'rb26', 
+                        roster_player = null, 
                         fumbles = 1, 
                         lost = 0, 
                         recovered = 0, )

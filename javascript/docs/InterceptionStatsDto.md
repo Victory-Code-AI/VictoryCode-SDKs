@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `interceptions` | number
 `yards` | number
 `touchdowns` | number
@@ -23,6 +24,7 @@ const example = {
   "playerName": Darius Slay,
   "jerseyNumber": 2,
   "playerId": db2,
+  "rosterPlayer": null,
   "interceptions": 1,
   "yards": 16,
   "touchdowns": 0,

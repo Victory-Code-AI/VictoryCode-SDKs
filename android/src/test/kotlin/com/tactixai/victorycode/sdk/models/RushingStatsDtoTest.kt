@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import com.tactixai.victorycode.sdk.models.RushingStatsDto
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 class RushingStatsDtoTest : ShouldSpec() {
     init {
@@ -79,6 +80,12 @@ class RushingStatsDtoTest : ShouldSpec() {
         should("test long") {
             // uncomment below to test the property
             //modelInstance.long shouldBe ("TODO")
+        }
+
+        // to test the property `rosterPlayer` - The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+        should("test rosterPlayer") {
+            // uncomment below to test the property
+            //modelInstance.rosterPlayer shouldBe ("TODO")
         }
 
     }

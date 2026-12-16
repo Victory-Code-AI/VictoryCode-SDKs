@@ -9,6 +9,7 @@ docs/AddressDto.md
 docs/AnalysisStatus.md
 docs/AuthenticationApi.md
 docs/BadRequestErrorResponseDto.md
+docs/BoxScoreRosterPlayerDto.md
 docs/Classification.md
 docs/ClassificationApi.md
 docs/ClientCreateGameWithVideoUrlDto.md
@@ -149,6 +150,7 @@ src/main/kotlin/com/tactixai/victorycode/sdk/models/Address.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/AddressDto.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/AnalysisStatus.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/BadRequestErrorResponseDto.kt
+src/main/kotlin/com/tactixai/victorycode/sdk/models/BoxScoreRosterPlayerDto.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/Classification.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/ClientCreateGameWithVideoUrlDto.kt
 src/main/kotlin/com/tactixai/victorycode/sdk/models/CompleteMultipartUploadDto.kt
@@ -259,6 +261,7 @@ src/test/kotlin/com/tactixai/victorycode/sdk/models/AddressDtoTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/AddressTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/AnalysisStatusTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/BadRequestErrorResponseDtoTest.kt
+src/test/kotlin/com/tactixai/victorycode/sdk/models/BoxScoreRosterPlayerDtoTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/ClassificationTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/ClientCreateGameWithVideoUrlDtoTest.kt
 src/test/kotlin/com/tactixai/victorycode/sdk/models/CompleteMultipartUploadDtoTest.kt

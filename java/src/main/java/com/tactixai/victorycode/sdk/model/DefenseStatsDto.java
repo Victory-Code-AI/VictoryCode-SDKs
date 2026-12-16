@@ -19,6 +19,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.tactixai.victorycode.sdk.model.BoxScoreRosterPlayerDto;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -66,6 +67,11 @@ public class DefenseStatsDto {
   @SerializedName(SERIALIZED_NAME_PLAYER_ID)
   @javax.annotation.Nonnull
   private String playerId;
+
+  public static final String SERIALIZED_NAME_ROSTER_PLAYER = "rosterPlayer";
+  @SerializedName(SERIALIZED_NAME_ROSTER_PLAYER)
+  @javax.annotation.Nullable
+  private BoxScoreRosterPlayerDto rosterPlayer;
 
   public static final String SERIALIZED_NAME_TOTAL_TACKLES = "totalTackles";
   @SerializedName(SERIALIZED_NAME_TOTAL_TACKLES)
@@ -159,6 +165,25 @@ public class DefenseStatsDto {
 
   public void setPlayerId(@javax.annotation.Nonnull String playerId) {
     this.playerId = playerId;
+  }
+
+
+  public DefenseStatsDto rosterPlayer(@javax.annotation.Nullable BoxScoreRosterPlayerDto rosterPlayer) {
+    this.rosterPlayer = rosterPlayer;
+    return this;
+  }
+
+  /**
+   * The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+   * @return rosterPlayer
+   */
+  @javax.annotation.Nullable
+  public BoxScoreRosterPlayerDto getRosterPlayer() {
+    return rosterPlayer;
+  }
+
+  public void setRosterPlayer(@javax.annotation.Nullable BoxScoreRosterPlayerDto rosterPlayer) {
+    this.rosterPlayer = rosterPlayer;
   }
 
 
@@ -308,6 +333,7 @@ public class DefenseStatsDto {
     return Objects.equals(this.playerName, defenseStatsDto.playerName) &&
         Objects.equals(this.jerseyNumber, defenseStatsDto.jerseyNumber) &&
         Objects.equals(this.playerId, defenseStatsDto.playerId) &&
+        Objects.equals(this.rosterPlayer, defenseStatsDto.rosterPlayer) &&
         Objects.equals(this.totalTackles, defenseStatsDto.totalTackles) &&
         Objects.equals(this.soloTackles, defenseStatsDto.soloTackles) &&
         Objects.equals(this.sacks, defenseStatsDto.sacks) &&
@@ -319,7 +345,7 @@ public class DefenseStatsDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(playerName, jerseyNumber, playerId, totalTackles, soloTackles, sacks, tacklesForLoss, passesDefended, qbHits, defensiveTouchdowns);
+    return Objects.hash(playerName, jerseyNumber, playerId, rosterPlayer, totalTackles, soloTackles, sacks, tacklesForLoss, passesDefended, qbHits, defensiveTouchdowns);
   }
 
   @Override
@@ -329,6 +355,7 @@ public class DefenseStatsDto {
     sb.append("    playerName: ").append(toIndentedString(playerName)).append("\n");
     sb.append("    jerseyNumber: ").append(toIndentedString(jerseyNumber)).append("\n");
     sb.append("    playerId: ").append(toIndentedString(playerId)).append("\n");
+    sb.append("    rosterPlayer: ").append(toIndentedString(rosterPlayer)).append("\n");
     sb.append("    totalTackles: ").append(toIndentedString(totalTackles)).append("\n");
     sb.append("    soloTackles: ").append(toIndentedString(soloTackles)).append("\n");
     sb.append("    sacks: ").append(toIndentedString(sacks)).append("\n");
@@ -354,7 +381,7 @@ public class DefenseStatsDto {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "totalTackles", "soloTackles", "sacks", "tacklesForLoss", "passesDefended", "qbHits", "defensiveTouchdowns"));
+    openapiFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "rosterPlayer", "totalTackles", "soloTackles", "sacks", "tacklesForLoss", "passesDefended", "qbHits", "defensiveTouchdowns"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("playerName", "jerseyNumber", "playerId", "totalTackles", "soloTackles", "sacks", "tacklesForLoss", "passesDefended", "qbHits", "defensiveTouchdowns"));
@@ -393,6 +420,10 @@ public class DefenseStatsDto {
       }
       if (!jsonObj.get("playerId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `playerId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("playerId").toString()));
+      }
+      // validate the optional field `rosterPlayer`
+      if (jsonObj.get("rosterPlayer") != null && !jsonObj.get("rosterPlayer").isJsonNull()) {
+        BoxScoreRosterPlayerDto.validateJsonElement(jsonObj.get("rosterPlayer"));
       }
   }
 

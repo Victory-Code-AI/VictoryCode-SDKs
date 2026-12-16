@@ -23,6 +23,7 @@
 
 package com.tactixai.victorycode.sdk.models
 
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param interceptions INT — number of interceptions
  * @param yards YDS — return yards after interception
  * @param touchdowns TD — pick-six touchdowns
+ * @param rosterPlayer The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
  */
 
 
@@ -60,7 +62,11 @@ data class InterceptionStatsDto (
 
     /* TD — pick-six touchdowns */
     @Json(name = "touchdowns")
-    val touchdowns: java.math.BigDecimal
+    val touchdowns: java.math.BigDecimal,
+
+    /* The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    @Json(name = "rosterPlayer")
+    val rosterPlayer: BoxScoreRosterPlayerDto? = null
 
 ) {
 

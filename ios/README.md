@@ -71,6 +71,7 @@ Class | Method | HTTP request | Description
  - [AddressDto](docs/AddressDto.md)
  - [AnalysisStatus](docs/AnalysisStatus.md)
  - [BadRequestErrorResponseDto](docs/BadRequestErrorResponseDto.md)
+ - [BoxScoreRosterPlayerDto](docs/BoxScoreRosterPlayerDto.md)
  - [Classification](docs/Classification.md)
  - [ClientCreateGameWithVideoUrlDto](docs/ClientCreateGameWithVideoUrlDto.md)
  - [CompleteMultipartUploadDto](docs/CompleteMultipartUploadDto.md)

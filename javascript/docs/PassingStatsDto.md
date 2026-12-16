@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `completions` | number
 `attempts` | number
 `yards` | number
@@ -30,6 +31,7 @@ const example = {
   "playerName": Jalen Hurts,
   "jerseyNumber": 1,
   "playerId": qb15,
+  "rosterPlayer": null,
   "completions": 13,
   "attempts": 21,
   "yards": 131,

@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import com.tactixai.victorycode.sdk.models.FumbleStatsDto
+import com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto
 
 class FumbleStatsDtoTest : ShouldSpec() {
     init {
@@ -67,6 +68,12 @@ class FumbleStatsDtoTest : ShouldSpec() {
         should("test recovered") {
             // uncomment below to test the property
             //modelInstance.recovered shouldBe ("TODO")
+        }
+
+        // to test the property `rosterPlayer` - The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+        should("test rosterPlayer") {
+            // uncomment below to test the property
+            //modelInstance.rosterPlayer shouldBe ("TODO")
         }
 
     }

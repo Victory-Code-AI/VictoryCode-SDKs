@@ -12,6 +12,8 @@ public struct DefenseStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     /** TOT — solo + assisted tackles combined */
     public var totalTackles: Double
     /** SOLO tackles */
@@ -27,10 +29,11 @@ public struct DefenseStatsDto: Sendable, Codable, Hashable {
     /** TD — defensive touchdowns (pick-six, fumble return) */
     public var defensiveTouchdowns: Double
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, totalTackles: Double, soloTackles: Double, sacks: Double, tacklesForLoss: Double, passesDefended: Double, qbHits: Double, defensiveTouchdowns: Double) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, totalTackles: Double, soloTackles: Double, sacks: Double, tacklesForLoss: Double, passesDefended: Double, qbHits: Double, defensiveTouchdowns: Double) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.totalTackles = totalTackles
         self.soloTackles = soloTackles
         self.sacks = sacks
@@ -44,6 +47,7 @@ public struct DefenseStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case totalTackles
         case soloTackles
         case sacks
@@ -60,6 +64,7 @@ public struct DefenseStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(totalTackles, forKey: .totalTackles)
         try container.encode(soloTackles, forKey: .soloTackles)
         try container.encode(sacks, forKey: .sacks)

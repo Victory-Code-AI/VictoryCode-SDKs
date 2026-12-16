@@ -12,6 +12,7 @@ docs/AddressDto.md
 docs/AnalysisStatus.md
 docs/AuthenticationApi.md
 docs/BadRequestErrorResponseDto.md
+docs/BoxScoreRosterPlayerDto.md
 docs/Classification.md
 docs/ClassificationApi.md
 docs/ClientCreateGameWithVideoUrlDto.md
@@ -129,6 +130,7 @@ test/test_address_dto.py
 test/test_analysis_status.py
 test/test_authentication_api.py
 test/test_bad_request_error_response_dto.py
+test/test_box_score_roster_player_dto.py
 test/test_classification.py
 test/test_classification_api.py
 test/test_client_create_game_with_video_url_dto.py
@@ -255,6 +257,7 @@ victorycode_sdk/models/address.py
 victorycode_sdk/models/address_dto.py
 victorycode_sdk/models/analysis_status.py
 victorycode_sdk/models/bad_request_error_response_dto.py
+victorycode_sdk/models/box_score_roster_player_dto.py
 victorycode_sdk/models/classification.py
 victorycode_sdk/models/client_create_game_with_video_url_dto.py
 victorycode_sdk/models/complete_multipart_upload_dto.py

@@ -12,6 +12,12 @@
  * Do not edit the class manually.
  */
 
+import type { BoxScoreRosterPlayerDto } from './BoxScoreRosterPlayerDto';
+import {
+    BoxScoreRosterPlayerDtoFromJSON,
+    BoxScoreRosterPlayerDtoToJSON,
+} from './BoxScoreRosterPlayerDto';
+
 /**
  * 
  * @export
@@ -30,6 +36,10 @@ export interface RushingStatsDto {
      * 
      */
     playerId: string;
+    /**
+     * The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes
+     */
+    rosterPlayer?: BoxScoreRosterPlayerDto | null;
     /**
      * 
      */
@@ -80,6 +90,7 @@ export function RushingStatsDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'playerName': json['playerName'],
         'jerseyNumber': json['jerseyNumber'],
         'playerId': json['playerId'],
+        'rosterPlayer': json['rosterPlayer'] === undefined ? undefined : json['rosterPlayer'] === null ? null : BoxScoreRosterPlayerDtoFromJSON(json['rosterPlayer']),
         'carries': json['carries'],
         'yards': json['yards'],
         'avg': json['avg'],
@@ -102,6 +113,7 @@ export function RushingStatsDtoToJSONTyped(value?: RushingStatsDto | null, ignor
         'playerName': value['playerName'],
         'jerseyNumber': value['jerseyNumber'],
         'playerId': value['playerId'],
+        'rosterPlayer': BoxScoreRosterPlayerDtoToJSON(value['rosterPlayer']),
         'carries': value['carries'],
         'yards': value['yards'],
         'avg': value['avg'],

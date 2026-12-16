@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `fumbles` | number
 `lost` | number
 `recovered` | number
@@ -23,6 +24,7 @@ const example = {
   "playerName": Josh Jacobs,
   "jerseyNumber": 8,
   "playerId": rb26,
+  "rosterPlayer": null,
   "fumbles": 1,
   "lost": 0,
   "recovered": 0,

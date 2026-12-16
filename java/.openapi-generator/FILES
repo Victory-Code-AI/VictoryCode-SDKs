@@ -14,6 +14,7 @@ docs/AddressDto.md
 docs/AnalysisStatus.md
 docs/AuthenticationApi.md
 docs/BadRequestErrorResponseDto.md
+docs/BoxScoreRosterPlayerDto.md
 docs/Classification.md
 docs/ClassificationApi.md
 docs/ClientCreateGameWithVideoUrlDto.md
@@ -159,6 +160,7 @@ src/main/java/com/tactixai/victorycode/sdk/model/Address.java
 src/main/java/com/tactixai/victorycode/sdk/model/AddressDto.java
 src/main/java/com/tactixai/victorycode/sdk/model/AnalysisStatus.java
 src/main/java/com/tactixai/victorycode/sdk/model/BadRequestErrorResponseDto.java
+src/main/java/com/tactixai/victorycode/sdk/model/BoxScoreRosterPlayerDto.java
 src/main/java/com/tactixai/victorycode/sdk/model/Classification.java
 src/main/java/com/tactixai/victorycode/sdk/model/ClientCreateGameWithVideoUrlDto.java
 src/main/java/com/tactixai/victorycode/sdk/model/CompleteMultipartUploadDto.java
@@ -269,6 +271,7 @@ src/test/java/com/tactixai/victorycode/sdk/model/AddressDtoTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/AddressTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/AnalysisStatusTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/BadRequestErrorResponseDtoTest.java
+src/test/java/com/tactixai/victorycode/sdk/model/BoxScoreRosterPlayerDtoTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/ClassificationTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/ClientCreateGameWithVideoUrlDtoTest.java
 src/test/java/com/tactixai/victorycode/sdk/model/CompleteMultipartUploadDtoTest.java

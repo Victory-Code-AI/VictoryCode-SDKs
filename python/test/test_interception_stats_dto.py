@@ -38,6 +38,11 @@ class TestInterceptionStatsDto(unittest.TestCase):
                 player_name = 'Darius Slay',
                 jersey_number = 2,
                 player_id = 'db2',
+                roster_player = victorycode_sdk.models.box_score_roster_player_dto.BoxScoreRosterPlayerDto(
+                    library_player_id = '69c2b97794074e4cb18028a5', 
+                    full_name = 'John Smith', 
+                    profile_pic = 'https://cdn.example.com/tenant/USERS/1700000000000-photo.png', 
+                    position = 'QB', ),
                 interceptions = 1,
                 yards = 16,
                 touchdowns = 0

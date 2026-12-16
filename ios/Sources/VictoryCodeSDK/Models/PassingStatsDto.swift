@@ -12,6 +12,8 @@ public struct PassingStatsDto: Sendable, Codable, Hashable {
     public var playerName: String
     public var jerseyNumber: Double
     public var playerId: String
+    /** The game roster player of the row's team and jersey; null when none matches. Only on the tenant and superadmin box score routes */
+    public var rosterPlayer: BoxScoreRosterPlayerDto?
     public var completions: Double
     public var attempts: Double
     public var yards: Double
@@ -25,10 +27,11 @@ public struct PassingStatsDto: Sendable, Codable, Hashable {
     /** NFL passer rating */
     public var passerRating: Double?
 
-    public init(playerName: String, jerseyNumber: Double, playerId: String, completions: Double, attempts: Double, yards: Double, avg: Double, touchdowns: Double, interceptions: Double, sacks: Double, sackYardsLost: Double, qbr: Double? = nil, passerRating: Double? = nil) {
+    public init(playerName: String, jerseyNumber: Double, playerId: String, rosterPlayer: BoxScoreRosterPlayerDto? = nil, completions: Double, attempts: Double, yards: Double, avg: Double, touchdowns: Double, interceptions: Double, sacks: Double, sackYardsLost: Double, qbr: Double? = nil, passerRating: Double? = nil) {
         self.playerName = playerName
         self.jerseyNumber = jerseyNumber
         self.playerId = playerId
+        self.rosterPlayer = rosterPlayer
         self.completions = completions
         self.attempts = attempts
         self.yards = yards
@@ -45,6 +48,7 @@ public struct PassingStatsDto: Sendable, Codable, Hashable {
         case playerName
         case jerseyNumber
         case playerId
+        case rosterPlayer
         case completions
         case attempts
         case yards
@@ -64,6 +68,7 @@ public struct PassingStatsDto: Sendable, Codable, Hashable {
         try container.encode(playerName, forKey: .playerName)
         try container.encode(jerseyNumber, forKey: .jerseyNumber)
         try container.encode(playerId, forKey: .playerId)
+        try container.encodeIfPresent(rosterPlayer, forKey: .rosterPlayer)
         try container.encode(completions, forKey: .completions)
         try container.encode(attempts, forKey: .attempts)
         try container.encode(yards, forKey: .yards)

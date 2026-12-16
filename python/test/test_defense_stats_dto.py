@@ -38,6 +38,11 @@ class TestDefenseStatsDto(unittest.TestCase):
                 player_name = 'Quay Walker',
                 jersey_number = 7,
                 player_id = 'lb7',
+                roster_player = victorycode_sdk.models.box_score_roster_player_dto.BoxScoreRosterPlayerDto(
+                    library_player_id = '69c2b97794074e4cb18028a5', 
+                    full_name = 'John Smith', 
+                    profile_pic = 'https://cdn.example.com/tenant/USERS/1700000000000-photo.png', 
+                    position = 'QB', ),
                 total_tackles = 8,
                 solo_tackles = 4,
                 sacks = 0.5,

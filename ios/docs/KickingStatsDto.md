@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 **playerName** | **String** |  | 
 **jerseyNumber** | **Double** |  | 
 **playerId** | **String** |  | 
+**rosterPlayer** | [**BoxScoreRosterPlayerDto**](BoxScoreRosterPlayerDto.md) | The game roster player of the row&#39;s team and jersey; null when none matches. Only on the tenant and superadmin box score routes | [optional] 
 **fieldGoalsAttempted** | **Double** | FG attempts | 
 **fieldGoalsMade** | **Double** | FG made | 
 **fieldGoalPct** | **Double** | PCT — (made / attempted) × 100 | 

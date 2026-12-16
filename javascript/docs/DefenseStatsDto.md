@@ -9,6 +9,7 @@ Name | Type
 `playerName` | string
 `jerseyNumber` | number
 `playerId` | string
+`rosterPlayer` | [BoxScoreRosterPlayerDto](BoxScoreRosterPlayerDto.md)
 `totalTackles` | number
 `soloTackles` | number
 `sacks` | number
@@ -27,6 +28,7 @@ const example = {
   "playerName": Quay Walker,
   "jerseyNumber": 7,
   "playerId": lb7,
+  "rosterPlayer": null,
   "totalTackles": 8,
   "soloTackles": 4,
   "sacks": 0.5,

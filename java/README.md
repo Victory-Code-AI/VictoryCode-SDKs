@@ -40,7 +40,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.tactixai</groupId>
   <artifactId>victorycode-sdk</artifactId>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -56,7 +56,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.tactixai:victorycode-sdk:1.2.0"
+     implementation "com.tactixai:victorycode-sdk:1.3.0"
   }
 ```
 
@@ -70,7 +70,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-* `target/victorycode-sdk-1.2.0.jar`
+* `target/victorycode-sdk-1.3.0.jar`
 * `target/lib/*.jar`
 
 ## Getting Started
@@ -171,6 +171,7 @@ Class | Method | HTTP request | Description
  - [AddressDto](docs/AddressDto.md)
  - [AnalysisStatus](docs/AnalysisStatus.md)
  - [BadRequestErrorResponseDto](docs/BadRequestErrorResponseDto.md)
+ - [BoxScoreRosterPlayerDto](docs/BoxScoreRosterPlayerDto.md)
  - [Classification](docs/Classification.md)
  - [ClientCreateGameWithVideoUrlDto](docs/ClientCreateGameWithVideoUrlDto.md)
  - [CompleteMultipartUploadDto](docs/CompleteMultipartUploadDto.md)

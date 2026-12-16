@@ -107,6 +107,15 @@ class RushingStatsDtoTest extends TestCase
     }
 
     /**
+     * Test attribute "roster_player"
+     */
+    public function testPropertyRosterPlayer()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "carries"
      */
     public function testPropertyCarries()

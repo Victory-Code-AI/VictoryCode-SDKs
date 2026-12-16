@@ -38,6 +38,11 @@ class TestRushingStatsDto(unittest.TestCase):
                 player_name = 'Saquon Barkley',
                 jersey_number = 26,
                 player_id = 'rb26',
+                roster_player = victorycode_sdk.models.box_score_roster_player_dto.BoxScoreRosterPlayerDto(
+                    library_player_id = '69c2b97794074e4cb18028a5', 
+                    full_name = 'John Smith', 
+                    profile_pic = 'https://cdn.example.com/tenant/USERS/1700000000000-photo.png', 
+                    position = 'QB', ),
                 carries = 25,
                 yards = 119,
                 avg = 4.8,

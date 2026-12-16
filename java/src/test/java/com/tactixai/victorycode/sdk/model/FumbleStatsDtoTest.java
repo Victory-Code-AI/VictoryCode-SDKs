@@ -18,6 +18,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.tactixai.victorycode.sdk.model.BoxScoreRosterPlayerDto;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -60,6 +61,14 @@ public class FumbleStatsDtoTest {
     @Test
     public void playerIdTest() {
         // TODO: test playerId
+    }
+
+    /**
+     * Test the property 'rosterPlayer'
+     */
+    @Test
+    public void rosterPlayerTest() {
+        // TODO: test rosterPlayer
     }
 
     /**

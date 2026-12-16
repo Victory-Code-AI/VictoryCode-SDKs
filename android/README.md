@@ -91,6 +91,7 @@ All URIs are relative to *https://sandbox.api.tactixai.com*
  - [com.tactixai.victorycode.sdk.models.AddressDto](docs/AddressDto.md)
  - [com.tactixai.victorycode.sdk.models.AnalysisStatus](docs/AnalysisStatus.md)
  - [com.tactixai.victorycode.sdk.models.BadRequestErrorResponseDto](docs/BadRequestErrorResponseDto.md)
+ - [com.tactixai.victorycode.sdk.models.BoxScoreRosterPlayerDto](docs/BoxScoreRosterPlayerDto.md)
  - [com.tactixai.victorycode.sdk.models.Classification](docs/Classification.md)
  - [com.tactixai.victorycode.sdk.models.ClientCreateGameWithVideoUrlDto](docs/ClientCreateGameWithVideoUrlDto.md)
  - [com.tactixai.victorycode.sdk.models.CompleteMultipartUploadDto](docs/CompleteMultipartUploadDto.md)
